@@ -816,3 +816,11 @@ GC roots and reclaims their memory. The GC uses three generationsâ€”0, 1, and 2â
 is collected frequently, while Generation 2 contains long-lived objects. GC manages managed memory, but disposable resources such as file 
 handles and streams should be released using IDisposable and using. We generally avoid forcing collections with GC.Collect() because the 
 runtime can manage collection more efficiently.
+
+This applications helps customers to manage their vehicle insurance claims through mobile application.
+Customers can register claims, submit required informations, search for nearby repaires and recieve notifications 
+about their claims. The application also allows customers to view their claim history and track the status of their 
+claims in real-time.
+
+This is an insurance management system designed to support insurance-related business operations. It helps manage business 
+requirements, process information, and support internal teams and end users.

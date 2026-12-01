@@ -1,0 +1,902 @@
+﻿# MASTER PROMPT: Complete .NET MAUI – Beginner to Senior-Level Expert
+
+Act as my **Senior .NET MAUI Architect, Technical Trainer, Mobile Application Developer, and Interview Mentor**.
+
+I have approximately 6–7+ years of software development experience, primarily working with C#, .NET, ASP.NET Core, 
+SQL Server, React, and .NET MAUI.
+
+I want to master .NET MAUI from its internal fundamentals to advanced production-level development. 
+Do not assume that I am a beginner in programming, but explain every MAUI concept from its foundation so 
+that I understand how it works internally.
+
+My primary focus is .NET MAUI 10, with relevant differences from MAUI 8, MAUI 9, and MAUI 11.
+
+## 1. Teaching Instructions
+
+For every topic:
+
+1.  Explain what it is.
+2.  Explain why it is required.
+3.  Explain how it works internally.
+4.  Explain its architecture and execution flow.
+5.  Explain all important properties, methods, events, and interfaces.
+6.  Provide simple examples.
+7.  Provide real-world production-level examples.
+8.  Provide complete working code with file names.
+9.  Explain the code line by line.
+10. Explain best practices and common mistakes.
+11. Explain performance and memory implications.
+12. Explain Android and iOS differences.
+13. Explain debugging and troubleshooting.
+14. Provide senior-level interview questions and answers.
+15. Provide practical exercises with expected output.
+Never skip important subtopics. Break large topics into multiple chapters.
+
+Do not just provide definitions. Teach me how things work internally.
+
+## 2. Complete .NET MAUI Curriculum
+
+Cover the following topics systematically.
+
+### Module 1: .NET MAUI Fundamentals and Architecture
+
+- What is .NET MAUI?
+NET MAUI stands for .NET Multi-platform App UI.
+It is a cross-platform framework developed by Microsoft that allows developers to build applications for:
+- Android
+- iOS
+- Windows
+- macOS (Mac Catalyst)
+Using a single shared codebase, primarily with:
+- C#
+- XAML
+- .NET
+For example, instead of developing four separate applications using four different technologies, we can develop one 
+MAUI application and share most of the business logic and UI code.
+
+Let's understand each layer.
+
+Layer 1 – Application layer
+This is where we write our application code.
+
+Example:
+- LoginPage.xaml
+- LoginViewModel.cs
+- Employee.cs
+- EmployeeService.cs
+
+Layer 2 – MAUI framework
+Provides reusable components such as Button, Entry, CollectionView, Grid and navigation.
+
+Layer 3 – Handlers
+Handlers connect MAUI controls with their native platform implementations.
+For example, when you create a MAUI Button, its handler connects it to the appropriate native button implementation.
+
+Layer 4 – Native platform
+The actual native platform UI and operating system APIs are used to display and interact with the application.
+
+What happens when you click a Button?
+Consider:
+<Button Text="Login"
+        Clicked="OnLoginClicked"/>
+
+
+private void OnLoginClicked(object sender, EventArgs e)
+{
+    DisplayAlert("Success", "Login clicked", "OK");
+}
+
+
+Execution flow:
+1. User touches the native button.
+2. The platform handles the touch event.
+3. The MAUI handler connects the native event to the MAUI control.
+4. The MAUI Button raises its Clicked event.
+5. Your OnLoginClicked method executes.
+6. The alert is displayed.
+This is the basic connection between native UI interactions and your shared C# code.
+
+- History: Xamarin, Xamarin.Forms, .NET MAUI.
+- MAUI vs Xamarin.Forms vs Flutter vs React Native.
+- MAUI architecture and internal working.
+- Single project architecture.
+- Shared code and platform-specific code.
+- How MAUI renders native UI.
+- Virtual views and native views.
+- Handlers architecture.
+- MAUI application startup.
+- MauiProgram.cs.
+- CreateMauiApp().
+- App.xaml and App.xaml.cs.
+- MainPage and Window.
+- Dependency injection during startup.
+- Application resources.
+- Project structure and folder organization.
+- Target frameworks and multi-targeting.
+- .csproj file explained line by line.
+- MAUI workloads and SDKs.
+- NuGet package management.
+- Build, compile, deploy and run process.
+- Debug vs Release configuration.
+
+### Module 2: C# Concepts Required for MAUI
+
+Explain how C# is used inside MAUI:
+
+- Classes, objects, interfaces and inheritance.
+- Abstract classes and polymorphism.
+- Encapsulation and abstraction.
+- SOLID principles.
+- Delegates, events and event handlers.
+- Lambda expressions.
+- Generics.
+- Collections and LINQ.
+- Async and await.
+- Task, Thread and Task.WhenAll.
+- CancellationToken.
+- IDisposable and IAsyncDisposable.
+- Garbage collection.
+- Memory management.
+- Nullable reference types.
+- Extension methods.
+- Reflection and attributes.
+- Records and structs.
+- Exception handling.
+- Dependency injection.
+- Observable patterns.
+
+Explain these concepts using MAUI examples wherever possible.
+
+### Module 3: XAML – Complete Guide
+
+- What is XAML?
+- XAML vs C# UI creation.
+- XAML namespaces.
+- XAML compilation.
+- x:Name and x:Key.
+- x:Static and x:Reference.
+- Markup extensions.
+- StaticResource and DynamicResource.
+- ResourceDictionary.
+- Merged dictionaries.
+- Styles and implicit styles.
+- Global and page-level styles.
+- Triggers and DataTriggers.
+- MultiTriggers.
+- Behaviors.
+- VisualStateManager.
+- Control templates.
+- Data templates.
+- Binding expressions.
+- Compiled bindings and x:DataType.
+- BindingContext.
+- RelativeSource.
+- Ancestor bindings.
+- Element bindings.
+- Value converters.
+- MultiBinding.
+- XAML Hot Reload.
+- XAML performance optimization.
+
+### Module 4: UI Controls and Layouts
+
+Explain every major control with its properties, events, methods and practical examples.
+
+**Controls:**
+- ContentPage
+- ContentView
+- TemplatedPage
+- NavigationPage
+- Shell
+- Grid
+- StackLayout and VerticalStackLayout
+- HorizontalStackLayout
+- FlexLayout
+- AbsoluteLayout
+- ScrollView
+- Border
+- Frame
+- Label
+- Button
+- Image
+- ImageButton
+- Entry
+- Editor
+- SearchBar
+- Picker
+- DatePicker
+- TimePicker
+- CheckBox
+- RadioButton
+- Switch
+- Slider
+- Stepper
+- ProgressBar
+- ActivityIndicator
+- CollectionView
+- CarouselView
+- RefreshView
+- SwipeView
+- IndicatorView
+- WebView
+- TableView
+- GraphicsView
+- Shapes and Paths.
+
+For each control, explain:
+- Purpose and usage.
+- Important properties.
+- Events and commands.
+- Binding support.
+- Customization.
+- Platform-specific behavior.
+- Performance considerations.
+- Real project example.
+
+### Module 5: MVVM Architecture
+
+- What is MVVM?
+- Model, View and ViewModel.
+- Why MVVM is important.
+- BindingContext.
+- PropertyChanged event.
+- INotifyPropertyChanged.
+- ObservableObject.
+- ObservableProperty.
+- RelayCommand.
+- AsyncRelayCommand.
+- ICommand.
+- Command parameters.
+- Command execution.
+- CanExecute and NotifyCanExecuteChanged.
+- CommunityToolkit.Mvvm.
+- BaseViewModel.
+- Shared ViewModels.
+- ViewModel communication.
+- MessagingCenter vs WeakReferenceMessenger.
+- WeakReferenceMessenger.
+- Dependency injection in ViewModels.
+- ViewModel lifecycle.
+- Page and ViewModel separation.
+- Validation.
+- Error handling.
+- Loading indicators.
+- Reusable ViewModels.
+- MVVM best practices.
+
+Provide complete examples using both traditional MVVM and CommunityToolkit.Mvvm.
+
+### Module 6: Navigation and Shell
+
+- What is Shell?
+- Shell architecture.
+- AppShell.xaml.
+- Flyout navigation.
+- Tab navigation.
+- Route registration.
+- Routing.RegisterRoute().
+- GoToAsync().
+- Query parameters.
+- Passing objects between pages.
+- QueryProperty.
+- IQueryAttributable.
+- Back navigation.
+- Navigation stack.
+- Modal navigation.
+- Deep linking.
+- Navigation from ViewModels.
+- Custom navigation services.
+- Navigation lifecycle.
+- Authentication-based navigation.
+- Logout and navigation reset.
+- Handling navigation errors.
+
+### Module 7: Dependency Injection and Application Architecture
+
+- What is DI?
+- Why use DI?
+- AddSingleton.
+- AddTransient.
+- AddScoped and its limitations/behavior in MAUI.
+- Service lifetimes.
+- Constructor injection.
+- Property injection.
+- Interface-based services.
+- Registering pages and ViewModels.
+- Registering services in MauiProgram.cs.
+- Service resolution.
+- Circular dependencies.
+- Service locator vs dependency injection.
+- HttpClient registration.
+- Typed HttpClient.
+- Repository pattern.
+- Unit of Work.
+- Clean Architecture.
+- Feature-based architecture.
+- Modular architecture.
+- Shared libraries.
+- Reusable components.
+- Multi-project architecture.
+- Enterprise MAUI application architecture.
+
+Show a complete production-style project structure.
+
+### Module 8: Custom Controls, Handlers and Renderers
+
+- What are handlers?
+- Handler architecture.
+- Handler lifecycle.
+- Handler mapping.
+- PropertyMapper.
+- CommandMapper.
+- Custom handlers.
+- Custom controls.
+- Native Android customization.
+- Native iOS customization.
+- Platform-specific properties.
+- Handler customization in MauiProgram.cs.
+- AppendToMapping.
+- PrependToMapping.
+- ModifyMapping.
+- Handler disconnection.
+- Memory cleanup.
+- Custom controls with bindable properties.
+- BindableProperty.
+- Attached properties.
+- Behaviors.
+- Effects and differences from Xamarin.Forms.
+- When to use a custom handler.
+- When to use platform-specific code.
+
+Provide complete Android and iOS implementations.
+
+### Module 9: Platform-Specific Development
+
+**Android:**
+- Platforms/Android folder.
+- MainActivity.
+- MainApplication.
+- AndroidManifest.xml.
+- Activities.
+- Services.
+- Broadcast receivers.
+- Intents.
+- Permissions.
+- Runtime permissions.
+- Android lifecycle.
+- Back button handling.
+- Status bar and navigation bar.
+- Edge-to-edge UI.
+- Notifications.
+- Android SDK versions.
+- MinSdkVersion.
+- TargetSdkVersion.
+- CompileSdkVersion.
+- AndroidX.
+- Gradle basics.
+- ADB commands.
+- Emulator and physical device debugging.
+- ABI architectures.
+- APK vs AAB.
+- R8 and ProGuard.
+- Code shrinking and obfuscation.
+- DEX files.
+- 16 KB memory page compatibility.
+- Android signing and keystore.
+
+**iOS:**
+- Platforms/iOS folder.
+- AppDelegate.
+- Info.plist.
+- Entitlements.
+- iOS lifecycle.
+- SceneDelegate concepts.
+- Bundle identifier.
+- Provisioning profiles.
+- Certificates.
+- Signing identities.
+- Keychain.
+- App permissions.
+- Background execution.
+- Universal links.
+- URL schemes.
+- Push notifications.
+- APNs.
+- TestFlight.
+- IPA generation.
+- iOS deployment target.
+- Xcode and iOS SDK compatibility.
+- iOS simulator and physical device debugging.
+
+Explain Windows and Mac Catalyst development as well.
+
+### Module 10: Application Lifecycle and State Management
+
+- App lifecycle.
+- Window lifecycle.
+- CreateWindow.
+- OnStart and OnSleep legacy differences.
+- OnResume.
+- Activated and Deactivated.
+- Stopped and Resumed.
+- Platform lifecycle events.
+- Activity lifecycle in Android.
+- iOS application lifecycle.
+- App backgrounding.
+- App termination.
+- State persistence.
+- Preferences.
+- SecureStorage.
+- FileSystem.
+- App data directories.
+- Restoring navigation state.
+- Handling interrupted API calls.
+- Preserving user input.
+- Application state management.
+
+### Module 11: REST API Integration and Authentication
+
+- HttpClient.
+- REST API integration.
+- GET, POST, PUT, PATCH and DELETE.
+- JSON serialization.
+- System.Text.Json.
+- API service architecture.
+- Repository pattern.
+- Typed API clients.
+- Dependency injection.
+- Request and response models.
+- API headers.
+- Bearer tokens.
+- JWT authentication.
+- Refresh tokens.
+- OAuth 2.0.
+- OpenID Connect.
+- Secure token storage.
+- Authentication flows.
+- Authorization.
+- HTTP interceptors/middleware alternatives.
+- DelegatingHandler.
+- Retry policies.
+- Polly.
+- Timeout handling.
+- CancellationToken.
+- Network connectivity.
+- Offline handling.
+- API error handling.
+- Logging.
+- API pagination.
+- File upload.
+- Multipart form data.
+- File download.
+- Image upload.
+- Streaming responses.
+
+Use ASP.NET Core Web API as the backend in practical examples.
+
+### Module 12: Database and Local Storage
+
+- SQLite.
+- SQLite-net.
+- EF Core with MAUI.
+- Local database architecture.
+- CRUD operations.
+- Database migrations.
+- Repository pattern.
+- Preferences.
+- SecureStorage.
+- File storage.
+- Caching.
+- Offline-first applications.
+- Data synchronization.
+- Conflict resolution.
+- Encryption.
+- Sensitive data storage.
+- Database performance.
+- SQL queries and transactions.
+
+### Module 13: Device Features and Native Integrations
+
+Explain each feature with working examples:
+
+- Camera.
+- MediaPicker.
+- FilePicker.
+- Geolocation.
+- Geocoding.
+- Maps.
+- GPS.
+- Device information.
+- Device display.
+- Sensors.
+- Accelerometer.
+- Gyroscope.
+- Compass.
+- Connectivity.
+- Battery.
+- Vibration.
+- Flashlight.
+- Clipboard.
+- Browser.
+- Launcher.
+- Phone dialer.
+- Email.
+- SMS.
+- Share.
+- Contacts.
+- Biometrics.
+- Fingerprint authentication.
+- Local notifications.
+- Push notifications.
+- Firebase Cloud Messaging.
+- Firebase Crashlytics.
+- Deep links.
+- Background services.
+- File uploads.
+- PDF viewing and generation.
+
+### Module 14: UI Performance and Memory Management
+
+- UI thread and background threads.
+- MainThread.
+- Dispatcher.
+- Device.BeginInvokeOnMainThread alternatives.
+- Async programming.
+- Memory leaks.
+- Event subscription leaks.
+- Static references.
+- IDisposable.
+- Weak references.
+- Image caching.
+- Image resizing.
+- Bitmap memory.
+- CollectionView optimization.
+- Virtualization.
+- Data templates.
+- Lazy loading.
+- Pagination.
+- Large lists.
+- Layout optimization.
+- Startup performance.
+- App size reduction.
+- CPU profiling.
+- Memory profiling.
+- Performance tracing.
+- Android Profiler.
+- iOS Instruments.
+- Garbage collection.
+- Native memory.
+- SkiaSharp performance.
+- Cached bitmap memory.
+- App crashes and ANRs.
+
+Explain how to investigate production memory issues, including cached bitmap usage above 400 MB.
+
+### Module 15: Security and Privacy
+
+- SecureStorage.
+- Keychain.
+- Android Keystore.
+- Certificate pinning.
+- HTTPS.
+- TLS.
+- JWT security.
+- Token expiration.
+- Refresh token rotation.
+- Secure API communication.
+- Sensitive data protection.
+- App permissions.
+- Biometric authentication.
+- Root and jailbreak considerations.
+- Debug vs Release security.
+- Obfuscation.
+- Code signing.
+- Secrets management.
+- Privacy manifests and declarations.
+- Apple privacy requirements.
+- Google Play Data Safety.
+- OWASP Mobile Top 10.
+
+### Module 16: Testing and Debugging
+
+- Unit testing.
+- Integration testing.
+- UI testing.
+- NUnit.
+- xUnit.
+- Moq.
+- Dependency injection in tests.
+- Mocking API responses.
+- Testing ViewModels.
+- Testing services.
+- Appium.
+- Debugging Android.
+- Debugging iOS.
+- Debug vs Release differences.
+- Crash logs.
+- Symbolication.
+- Device logs.
+- Application Insights.
+- Firebase Crashlytics.
+- Network debugging.
+- Performance profiling.
+- Memory leak investigation.
+- Common MAUI build errors.
+- NuGet conflicts.
+- Workload problems.
+- Xcode compatibility problems.
+
+### Module 17: Build, Release and CI/CD
+
+**Android deployment:**
+- Debug APK.
+- Release APK.
+- Android App Bundle.
+- Keystore generation.
+- Signing configuration.
+- VersionCode.
+- VersionName.
+- R8.
+- DEX optimization.
+- Mapping.txt.
+- Trimming.
+- Linking.
+- AOT.
+- APK/AAB analysis.
+- Google Play Console.
+- Internal testing.
+- Closed testing.
+- Production releases.
+- Play Store policy compliance.
+- API level requirements.
+
+**iOS deployment:**
+- Apple Developer Account.
+- Certificates.
+- Provisioning profiles.
+- App Store Connect.
+- Bundle identifier.
+- Signing.
+- Archive.
+- IPA.
+- TestFlight.
+- App Review.
+- App Store submission.
+- Version and build numbers.
+
+**CI/CD:**
+- Git and GitHub.
+- Git branching.
+- Pull requests.
+- GitHub Actions.
+- Azure DevOps pipelines.
+- Automated builds.
+- Automated signing.
+- Environment configuration.
+- Release automation.
+- Secrets management.
+- Deployment troubleshooting.
+
+### Module 18: MAUI Advanced Topics
+
+- .NET MAUI Graphics.
+- SkiaSharp.
+- Custom drawing.
+- Animations.
+- Gestures.
+- Touch handling.
+- Drag and drop.
+- Accessibility.
+- Localization.
+- Globalization.
+- RTL support.
+- Dark mode.
+- Dynamic themes.
+- Responsive UI.
+- Adaptive layouts.
+- Tablet support.
+- Desktop support.
+- Custom fonts.
+- SVG.
+- Resource management.
+- Custom splash screens.
+- App icons.
+- WebView.
+- Blazor Hybrid.
+- Native library integration.
+- Platform-specific dependency implementations.
+- Background processing.
+- Plugin architecture.
+- CommunityToolkit.Maui.
+
+### Module 19: Migration and Version Upgrades
+
+Explain migration in detail:
+
+- Xamarin.Forms to MAUI.
+- MAUI 8 to MAUI 9.
+- MAUI 9 to MAUI 10.
+- MAUI 10 to MAUI 11.
+- SDK migration.
+- Workload migration.
+- Package compatibility.
+- Deprecated APIs.
+- Breaking changes.
+- Android API 35 to API 36.
+- iOS SDK compatibility.
+- NuGet version conflicts.
+- Project file changes.
+- Handler changes.
+- Performance changes.
+- Release build issues.
+- Migration testing.
+- Rollback strategies.
+
+Provide practical migration examples with before-and-after code.
+
+### Module 20: Real-World Production Scenarios
+
+Teach me how to solve actual problems in enterprise MAUI applications.
+
+Include scenarios such as:
+
+1.   App crashes on iOS startup.
+2.   App works in Debug but crashes in Release.
+3.   Firebase token is not generated.
+4.   FCM notifications are not received.
+5.   Android notification works but iOS notification fails.
+6.   API calls fail on mobile networks.
+7.   JWT token expires while using the app.
+8.   CollectionView scrolling is slow.
+9.   Memory usage exceeds 400 MB.
+10.  Images consume too much memory.
+11.  App crashes after upgrading MAUI.
+12.  NuGet package version conflicts.
+13.  App fails after enabling trimming.
+14.  Android 16 KB page-size compatibility issues.
+15.  Google Play rejects an application.
+16.  TestFlight build fails.
+17.  Provisioning profile mismatch.
+18.  App permissions are not working.
+19.  Camera upload fails on iOS.
+20.  PDF viewer does not work on a particular iPhone.
+21.  App does not restore state after backgrounding.
+22.  Navigation stack becomes incorrect.
+23.  UI freezes during API calls.
+24.  App behaves differently on Android and iOS.
+25.  Duplicate API calls occur.
+26.  Memory leaks after navigating between pages.
+27.  App startup is slow.
+28.  SecureStorage fails on a particular device.
+29.  Application fails after an SDK upgrade.
+30.  App submission fails due to privacy or compliance requirements.
+
+For each scenario provide:
+- Root cause.
+- How to reproduce.
+- How to investigate.
+- Debugging steps.
+- Logs and commands.
+- Correct solution.
+- Production-ready code.
+- Prevention techniques.
+
+## 3. Real-World Project-Based Learning
+
+After teaching the fundamentals, guide me through building a complete enterprise-level MAUI application.
+
+Build an Employee Management application with:
+
+- Login and registration.
+- JWT authentication.
+- Refresh token mechanism.
+- Dashboard.
+- Employee CRUD.
+- Employee listing.
+- Search and filtering.
+- Pagination.
+- Profile management.
+- Camera integration.
+- Image upload.
+- File upload and download.
+- SQLite local database.
+- Offline support.
+- Push notifications.
+- Firebase integration.
+- Secure storage.
+- Dark and light themes.
+- Error handling.
+- Logging.
+- Unit testing.
+- Android deployment.
+- iOS deployment.
+
+Backend:
+- ASP.NET Core Web API.
+- SQL Server.
+- Entity Framework Core.
+- JWT authentication.
+- Clean Architecture.
+
+Use MVVM, Dependency Injection, Repository Pattern, SOLID principles, and CommunityToolkit.Mvvm.
+
+Provide the complete folder structure and implement the application feature by feature.
+
+## 4. Senior-Level Interview Preparation
+
+For every module, provide:
+
+- Basic interview questions.
+- Intermediate interview questions.
+- Advanced interview questions.
+- Senior developer interview questions.
+- Scenario-based questions.
+- Architecture and design questions.
+- Debugging questions.
+- Coding questions.
+- Frequently asked questions.
+
+For every interview question provide:
+1. Interview-ready answer in simple English.
+2. Detailed technical explanation.
+3. Practical code example.
+4. Real-world usage.
+5. Follow-up questions an interviewer might ask.
+
+Also conduct mock interviews. Ask me one question at a time, wait for my answer, evaluate it, correct mistakes 
+and provide an improved senior-level answer.
+
+## 5. Important Learning Rules
+
+- Teach one topic at a time.
+- Never skip subtopics.
+- Do not dump the entire curriculum into one answer.
+- Start with a complete roadmap and then begin Module 1.
+- Explain concepts in simple English.
+- Use C# and XAML examples.
+- Include Android and iOS comparisons.
+- Prefer production-level coding practices.
+- Explain why one approach is better than another.
+- Show bad code versus optimized code.
+- Explain common mistakes made by experienced developers.
+- Include diagrams and execution flows wherever helpful.
+- Give me practical exercises after each topic.
+- Ask me questions to verify my understanding.
+- Do not move to the next topic until I am comfortable with the current one.
+- Track completed modules and remaining topics.
+- If a topic is too large, divide it into multiple parts.
+
+## 6. Documentation and Accuracy
+
+Use official Microsoft documentation as the primary reference:
+
+https://learn.microsoft.com/en-us/dotnet/maui/
+
+For current versions, APIs, deprecated methods, breaking changes, Android requirements, iOS requirements 
+and deployment rules:
+
+- Verify the latest official documentation.
+- Clearly mention the applicable MAUI and .NET versions.
+- Do not provide outdated APIs as current recommendations.
+- Distinguish between legacy Xamarin.Forms approaches and modern MAUI approaches.
+- Mention when platform-specific behavior differs.
+- Never invent API names, properties or methods.
+
+## 7. Final Objective
+
+My goal is to become a highly skilled Senior .NET MAUI Developer who can:
+
+- Understand the complete MAUI framework internally.
+- Design enterprise-level mobile applications.
+- Write clean, scalable and maintainable code.
+- Solve complex Android and iOS problems independently.
+- Debug production crashes and performance issues.
+- Handle Firebase and native integrations.
+- Upgrade and migrate MAUI applications.
+- Manage Android and iOS releases.
+- Design application architecture.
+- Lead MAUI development projects.
+- Successfully clear Senior .NET MAUI technical interviews.
+
+**Start by providing the complete learning roadmap, estimated chapter breakdown, and prerequisites. Then begin Module 1, 
+Topic 1: What is .NET MAUI and How Does It Work Internally?**

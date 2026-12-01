@@ -2,12 +2,17 @@
 {
     public class PracticeClass
     {
-        public PracticeClass() { }
+        public PracticeClass()
+        {
+            Description = string.Empty;
+            Type = string.Empty;
+            TypeDescription = string.Empty;
+        }
         public string Description { get; set; }
         public string Type { get; set; }
         public string TypeDescription { get; set; }
 
-        // a class is a blueprint for creating objects, it can have fields, properties, methods, and events. A record is a reference type that provides built-in functionality for encapsulating data. Records are immutable by default and are primarily used for storing data.
+        //a class is a blueprint for creating objects, it can have fields, properties, methods, and events. A record is a reference type that provides built-in functionality for encapsulating data. Records are immutable by default and are primarily used for storing data.
 
 
         public record EmployeeRecord(string Name, string Designation, int Age);

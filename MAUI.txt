@@ -5201,3 +5201,5 @@ public partial class ItemDetailViewModel : ObservableObject
     [ObservableProperty]
     private bool _isNew;
 }
+
+
